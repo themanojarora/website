@@ -240,7 +240,8 @@ export type Project = {
   outcome: string
   stack: string[]
   image?: string
-  link?: { href: string; label: string }
+  /** Public links: live app, source code, write-up. Add yours here; the card and case study show them. */
+  links?: { href: string; label: string; kind: "live" | "code" | "writeup" }[]
   /** System diagram drawn on every card: sources → engine (→ human review) → outputs. */
   arch: { sources: string[]; engine: string[]; review?: string; outputs: string[] }
   featured?: boolean
@@ -343,10 +344,7 @@ export const projects: Project[] = [
     outcome: "A shared, interactive view of sustainability disclosures used across teams.",
     stack: ["Python", "pandas", "Tableau", "ESG data"],
     image: "/brsr.png",
-    link: {
-      href: "https://public.tableau.com/app/profile/themanojarora/viz/brsr/Overview",
-      label: "Open the Tableau dashboard",
-    },
+    links: [{ href: "https://public.tableau.com/app/profile/themanojarora/viz/brsr/Overview", label: "Open the Tableau dashboard", kind: "live" }],
     featured: true,
   },
   {
@@ -367,10 +365,7 @@ export const projects: Project[] = [
     outcome: "A live, explorable view of global investment-fund data.",
     stack: ["Python", "Plotly Dash", "pandas"],
     image: "/iosco.png",
-    link: {
-      href: "https://investment-funds-statistics-dashboard-1.onrender.com/",
-      label: "Open the live dashboard",
-    },
+    links: [{ href: "https://investment-funds-statistics-dashboard-1.onrender.com/", label: "Open the live dashboard", kind: "live" }],
     featured: true,
   },
   {

@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowUpRight, Lock, Plus } from "lucide-react"
+import { ArrowUpRight, Github, Lock, Plus } from "lucide-react"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 import { projects, type Project, type ProjectCategory } from "@/lib/profile"
@@ -23,7 +23,7 @@ export function Projects() {
         index="02"
         eyebrow="Selected work"
         title={`${projects.length} systems, from LLM due diligence to live dashboards`}
-        intro="Each card shows how the system works, from data in to result out. Most run inside SEBI and are not public; the two dashboards are live."
+        intro="Each card shows how the system works, from data in to result out. Most run inside SEBI and are not public; cards marked Live link to working versions."
       />
 
       <Reveal className="mt-8">
@@ -77,10 +77,10 @@ function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => v
       <div className="dot-grid relative border-b px-4 pt-3 pb-4">
         <div className="mb-2 flex items-center justify-between">
           <span className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">{p.category}</span>
-          {p.link ? (
+          {p.links?.length ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase">
               <span className="size-1.5 rounded-full bg-live" />
-              Live
+              {p.links.some((l) => l.kind === "live") ? "Live" : "Public"}
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
@@ -172,17 +172,26 @@ function CaseStudy({ project: p }: { project: Project }) {
           )}
         </dl>
 
-        {p.link && (
-          <a
-            href={p.link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            {p.link.label}
-            <ArrowUpRight className="size-4" />
-          </a>
-        )}
+        {p.links?.length ? (
+          <div className="mt-8 flex flex-wrap gap-2">
+            {p.links.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  "inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm transition-opacity hover:opacity-90",
+                  i === 0 ? "bg-primary text-primary-foreground" : "border bg-card",
+                )}
+              >
+                {l.kind === "code" ? <Github className="size-4" /> : null}
+                {l.label}
+                <ArrowUpRight className="size-4" />
+              </a>
+            ))}
+          </div>
+        ) : null}
       </div>
     </article>
   )

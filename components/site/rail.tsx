@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ArrowDownToLine, Github, Linkedin, Mail, Menu, X } from "lucide-react"
+import Link from "next/link"
+import { ArrowDownToLine, Github, Linkedin, Mail, Menu, PenLine, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { profile } from "@/lib/profile"
 import { ThemeToggle } from "./theme-toggle"
@@ -93,6 +94,10 @@ export function Rail() {
               )
             })}
           </ul>
+          <Link href="/blog" className="mt-4 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <PenLine className="size-3.5" />
+            Writing
+          </Link>
         </nav>
       </div>
 
@@ -180,6 +185,12 @@ export function MobileBar() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link href="/blog" onClick={() => setOpen(false)} className="flex items-baseline justify-between py-4">
+                <span className="text-2xl font-semibold tracking-tight">Writing</span>
+                <span className="font-mono text-xs text-muted-foreground">blog</span>
+              </Link>
+            </li>
           </ul>
         </nav>
       )}
