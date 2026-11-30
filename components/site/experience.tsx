@@ -39,6 +39,11 @@ export function Experience() {
                     <MapPin className="size-3.5" />
                     {r.location}
                   </p>
+                  {r.status && (
+                    <p className="mt-4 inline-block rounded-md border border-ink/15 px-2.5 py-1 font-mono text-[11px] tracking-wide text-ink-2">
+                      {r.status}
+                    </p>
+                  )}
                 </header>
 
                 <div className="md:col-span-8">
@@ -49,12 +54,12 @@ export function Experience() {
                   </p>
                   <p className="mt-5 text-lg leading-relaxed">{r.summary}</p>
 
-                  {r.current ? (
+                  {r.id === "iosco" ? (
                     <a
                       href="#now"
                       className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline"
                     >
-                      More on my current role
+                      More on my IOSCO role
                       <ArrowUpRight className="size-4" />
                     </a>
                   ) : (

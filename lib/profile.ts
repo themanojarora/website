@@ -16,11 +16,11 @@ export const profile = {
   resume: "/resume.pdf",
   photo: "/indian-businessman-headshot.jpg",
   tagline:
-    "Securities regulator who builds. I bring policy judgement and hands-on data and AI engineering to financial supervision. I spent seven years at India's securities regulator, and I now work on international securities policy at IOSCO in Madrid.",
+    "Securities regulator who builds. I bring policy judgement and hands-on data and AI engineering to financial supervision. I am an Assistant General Manager at SEBI, India's securities regulator, currently on secondment to IOSCO in Madrid.",
   intro: [
-    "I have spent more than eight years in banking and capital-markets regulation, and most of that time building the tools regulators use. At the Securities and Exchange Board of India (SEBI) I worked in the Technology and Data Analytics Division of the Corporation Finance Department. I wrote policy for primary markets, REITs, InvITs and green debt, and I built the AI and data systems that supervisors used every day.",
+    "I have spent more than eight years in banking and capital-markets regulation, and most of that time building the tools regulators use. I am an Assistant General Manager at the Securities and Exchange Board of India (SEBI), in the Technology and Data Analytics Division of the Corporation Finance Department. There I have written policy for primary markets, REITs, InvITs and green debt, and built the AI and data systems that supervisors use every day.",
     "My work sits between two groups that rarely share a room: the people who write the rules and the people who write the code. I have taken LLM systems from requirements gathering to production on several-hundred-page IPO prospectuses. I have built Python pipelines across India's listed-company universe and helped cut India's issue-to-listing timeline from six working days to three.",
-    "I now bring that mix to IOSCO, the global standard-setter for securities regulation, as a Policy Advisor & Data Analyst at its General Secretariat in Madrid.",
+    "I am currently on secondment from SEBI to IOSCO, the global standard-setter for securities regulation, as a Policy Advisor & Data Analyst at its General Secretariat in Madrid.",
   ],
   focus: [
     "Capital-markets regulation & policy",
@@ -53,6 +53,8 @@ export type Role = {
   start: string
   end: string
   current?: boolean
+  /** Short status shown next to the dates, e.g. "On secondment". */
+  status?: string
   summary: string
   groups: { heading: string; points: string[] }[]
 }
@@ -68,8 +70,9 @@ export const roles: Role[] = [
     start: "2026",
     end: "Present",
     current: true,
+    status: "Secondment from SEBI",
     summary:
-      "I work on international securities policy and data at IOSCO's General Secretariat in Madrid. IOSCO brings together the world's securities regulators and sets the global standards for the sector.",
+      "I am on secondment from SEBI to IOSCO's General Secretariat in Madrid, working on international securities policy and data. IOSCO brings together the world's securities regulators and sets the global standards for the sector.",
     groups: [
       {
         heading: "What I bring to the role",
@@ -89,9 +92,11 @@ export const roles: Role[] = [
     unit: "Technology & Data Analytics Division · Corporation Finance Department",
     location: "Mumbai, India",
     start: "May 2019",
-    end: "2026",
+    end: "Present",
+    current: true,
+    status: "On secondment to IOSCO",
     summary:
-      "I led AI, data and process-automation work across departments while contributing to regulatory policy, approvals and market-infrastructure reform for India's primary markets.",
+      "My substantive role, which I keep while on secondment to IOSCO. At SEBI I lead AI, data and process-automation work across departments while contributing to regulatory policy, approvals and market-infrastructure reform for India's primary markets.",
     groups: [
       {
         heading: "Applied AI & SupTech",
@@ -168,8 +173,8 @@ export const timeline = {
       lane: "Work",
       items: [
         { label: "SBI", start: 2017.92, end: 2019.33, tone: "muted" },
-        { label: "SEBI", start: 2019.33, end: 2026.75, tone: "ink" },
-        { label: "IOSCO", start: 2026.75, end: 2027, tone: "accent", open: true },
+        { label: "SEBI", start: 2019.33, end: 2027, tone: "ink", open: true },
+        { label: "IOSCO secondment", start: 2026.75, end: 2027, tone: "accent", open: true, row: 1 },
       ],
     },
     {
@@ -633,7 +638,7 @@ export const journey = [
   { year: "2019", place: "Mumbai", text: "Joins SEBI's Corporation Finance Department." },
   { year: "2024", place: "Mumbai · Budapest", text: "Leads the Codeathon-winning team and joins an international FinTech & RegTech forum." },
   { year: "2025", place: "Vietnam", text: "Speaks on generative AI in supervision at the IOSCO APRC Plenary." },
-  { year: "2026", place: "Madrid", text: "Joins IOSCO as Policy Advisor & Data Analyst." },
+  { year: "2026", place: "Madrid", text: "Seconded from SEBI to IOSCO as Policy Advisor & Data Analyst." },
 ]
 
 /** Public facts about IOSCO (source: iosco.org). */

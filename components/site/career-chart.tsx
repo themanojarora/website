@@ -52,7 +52,7 @@ export function CareerChart() {
                           b.tone === "ink" && "bg-ink text-paper",
                           b.tone === "accent" && "bg-brand text-paper",
                           b.tone === "muted" && "bg-ink/12 text-ink",
-                          b.open && "rounded-r-none [mask-image:linear-gradient(to_right,black_70%,transparent)]",
+                          b.open && "rounded-r-none [mask-image:linear-gradient(to_right,black_calc(100%_-_22px),transparent)]",
                         )}
                         style={{
                           left: pos(b.start),
@@ -66,18 +66,27 @@ export function CareerChart() {
                   })}
                   {lane.items
                     ?.filter((b) => b.end - b.start < 1.2)
-                    .map((b) => (
-                      <span
-                        key={`${b.label}-label`}
-                        className="absolute text-[11px] whitespace-nowrap text-muted-foreground"
-                        style={{
-                          left: `calc(${pos(b.end)} + 6px)`,
-                          top: (b.row ?? 0) * ROW + 7,
-                        }}
-                      >
-                        {b.label}
-                      </span>
-                    ))}
+                    .map((b) => {
+                      // Bars that run to the chart's right edge get their label on the left instead.
+                      const atEdge = b.end >= to - 0.05
+                      return (
+                        <span
+                          key={`${b.label}-label`}
+                          className={cn(
+                            "absolute text-[11px] whitespace-nowrap",
+                            b.tone === "accent" ? "font-medium text-brand" : "text-muted-foreground",
+                          )}
+                          style={{
+                            ...(atEdge
+                              ? { right: `calc(100% - ${pos(b.start)} + 6px)` }
+                              : { left: `calc(${pos(b.end)} + 6px)` }),
+                            top: (b.row ?? 0) * ROW + 7,
+                          }}
+                        >
+                          {b.label}
+                        </span>
+                      )
+                    })}
                   {lane.points?.map((p, i) => (
                     <div key={p.label} className="absolute top-0 bottom-0" style={{ left: pos(p.at) }}>
                       <span className="absolute top-1/2 left-0 size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-brand" />

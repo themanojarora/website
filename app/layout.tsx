@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 
 const title = `${profile.name}: ${profile.role}, ${profile.org} (Madrid)`
 const description =
-  "Securities regulator and data & AI practitioner. Policy Advisor & Data Analyst at IOSCO in Madrid; previously seven years building SupTech and LLM systems at SEBI."
+  "Securities regulator and data & AI practitioner. Assistant General Manager at SEBI, on secondment to IOSCO in Madrid as Policy Advisor & Data Analyst. Builds SupTech and LLM systems for financial supervision."
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -69,7 +69,10 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.role,
-  worksFor: { "@type": "Organization", name: profile.orgLong, alternateName: profile.org },
+  worksFor: [
+    { "@type": "Organization", name: profile.orgLong, alternateName: profile.org },
+    { "@type": "GovernmentOrganization", name: "Securities and Exchange Board of India", alternateName: "SEBI" },
+  ],
   address: { "@type": "PostalAddress", addressLocality: "Madrid", addressCountry: "ES" },
   alumniOf: ["Amity University", "Gujarat Technological University", "Indian Institute of Banking & Finance"],
   knowsLanguage: ["English", "Hindi", "Gujarati", "Punjabi", "Malayalam", "Spanish"],
