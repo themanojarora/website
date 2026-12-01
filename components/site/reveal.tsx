@@ -29,7 +29,7 @@ export function Reveal({
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -51,34 +51,32 @@ export function SectionHeading({
   eyebrow,
   title,
   intro,
-  tone = "light",
   className,
 }: {
   index: string
   eyebrow: string
   title: ReactNode
   intro?: ReactNode
-  tone?: "light" | "dark"
   className?: string
 }) {
-  const dark = tone === "dark"
   return (
-    <Reveal className={cn("grid gap-6 md:grid-cols-12 md:gap-10", className)}>
-      <div className="md:col-span-3">
-        <p className={cn("eyebrow flex items-center gap-3", dark && "text-paper/60")}>
-          <span className={cn("text-brand", dark && "text-brand")}>{index}</span>
-          <span className={cn("h-px w-8", dark ? "bg-paper/25" : "bg-border")} />
-          {eyebrow}
-        </p>
-      </div>
-      <div className="md:col-span-9">
-        <h2 className={cn("display text-4xl leading-[1.05] md:text-5xl", dark && "text-paper")}>{title}</h2>
-        {intro && (
-          <p className={cn("mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground", dark && "text-paper/70")}>
-            {intro}
-          </p>
-        )}
-      </div>
+    <Reveal className={className}>
+      <p className="eyebrow flex items-center gap-2">
+        <span className="text-brand">{index}</span>
+        <span aria-hidden>/</span>
+        {eyebrow}
+      </p>
+      <h2 className="heading mt-3 text-3xl leading-tight md:text-4xl">{title}</h2>
+      {intro && <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">{intro}</p>}
     </Reveal>
+  )
+}
+
+/** Shared section wrapper: consistent spacing and a hairline divider between sections. */
+export function Section({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
+  return (
+    <section id={id} className={cn("border-t py-20 first:border-t-0 md:py-24", className)}>
+      {children}
+    </section>
   )
 }

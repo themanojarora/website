@@ -4,51 +4,78 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Palette: warm paper, deep ink navy, one terracotta accent (a nod to Madrid).
-  shadcn token names are kept so components/ui/* keep working.
+  Modern light/dark system: zinc neutrals, one cobalt accent, emerald for "live" states.
+  shadcn token names are kept so components/ui/* keep working in both themes.
 */
 :root {
-  --paper: oklch(0.982 0.006 85);
-  --paper-2: oklch(0.962 0.009 85);
-  --ink: oklch(0.235 0.04 262);
-  --ink-2: oklch(0.3 0.045 262);
-  --brand: oklch(0.56 0.145 38);
-  --brand-soft: oklch(0.93 0.035 45);
-
-  --background: var(--paper);
-  --foreground: var(--ink);
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.21 0.01 265);
   --card: oklch(1 0 0);
-  --card-foreground: var(--ink);
+  --card-foreground: var(--foreground);
   --popover: oklch(1 0 0);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--paper-2);
-  --secondary-foreground: var(--ink);
-  --muted: var(--paper-2);
-  --muted-foreground: oklch(0.48 0.025 262);
-  --accent: var(--paper-2);
-  --accent-foreground: var(--ink);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.21 0.01 265);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.004 260);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.004 260);
+  --muted-foreground: oklch(0.5 0.012 265);
+  --accent: oklch(0.955 0.004 260);
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.895 0.01 85);
-  --input: oklch(0.895 0.01 85);
-  --ring: var(--brand);
+  --border: oklch(0.91 0.005 260);
+  --input: oklch(0.91 0.005 260);
+  --ring: oklch(0.55 0.19 262);
   --radius: 0.75rem;
 
-  --chart-1: var(--ink);
+  --brand: oklch(0.53 0.2 262);
+  --brand-soft: oklch(0.95 0.03 262);
+  --brand-foreground: oklch(0.99 0 0);
+  --live: oklch(0.62 0.15 158);
+  --grid-line: oklch(0.21 0.01 265 / 0.06);
+
+  --chart-1: var(--foreground);
   --chart-2: var(--brand);
-  --chart-3: oklch(0.6 0.03 262);
-  --chart-4: oklch(0.75 0.02 85);
-  --chart-5: oklch(0.45 0.08 200);
-  --sidebar: var(--paper);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: var(--paper-2);
-  --sidebar-accent-foreground: var(--ink);
+  --chart-3: oklch(0.65 0.01 265);
+  --chart-4: oklch(0.85 0.01 265);
+  --chart-5: var(--live);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--brand);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: oklch(0.155 0.006 265);
+  --foreground: oklch(0.965 0.003 260);
+  --card: oklch(0.195 0.007 265);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.205 0.007 265);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.965 0.003 260);
+  --primary-foreground: oklch(0.17 0.006 265);
+  --secondary: oklch(0.24 0.008 265);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.008 265);
+  --muted-foreground: oklch(0.7 0.01 265);
+  --accent: oklch(0.26 0.008 265);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.29 0.008 265);
+  --input: oklch(0.29 0.008 265);
+  --ring: oklch(0.72 0.14 258);
+
+  --brand: oklch(0.74 0.13 255);
+  --brand-soft: oklch(0.3 0.06 262);
+  --brand-foreground: oklch(0.16 0.01 265);
+  --live: oklch(0.76 0.15 158);
+  --grid-line: oklch(0.965 0.003 260 / 0.05);
 }
 
 @theme inline {
@@ -85,21 +112,18 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-live: var(--live);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @layer base {
@@ -110,38 +134,47 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 2.5rem;
+    }
+  }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "ss01", "cv11";
   }
   ::selection {
     background: var(--brand-soft);
-    color: var(--ink);
+    color: var(--foreground);
   }
 }
 
 @layer components {
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground;
+    @apply font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase;
   }
-  .display {
-    @apply font-serif font-normal tracking-[-0.02em] text-balance;
+  .heading {
+    @apply font-semibold tracking-[-0.03em] text-balance;
   }
-  .hairline-grid {
+  .dot-grid {
+    background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .line-grid {
     background-image:
-      linear-gradient(to right, color-mix(in oklch, var(--ink) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--ink) 6%, transparent) 1px, transparent 1px);
-    background-size: 56px 56px;
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 
 /* Reveal-on-scroll. Only hides content once JS has marked the page (no-JS stays visible). */
 .js .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .js .reveal.is-visible {
@@ -168,6 +201,14 @@
   animation: pulse-ring 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
 }
 
+/* Native <details> disclosure arrow, restyled. */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -180,4 +221,85 @@
   .pulse-dot::after {
     animation: none;
   }
+}
+
+/* Blog post body (rendered Markdown). */
+.prose-post {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose-post > * + * {
+  margin-top: 1.25em;
+}
+.prose-post h2 {
+  margin-top: 2.2em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.prose-post h3 {
+  margin-top: 1.8em;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.prose-post a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-post ul,
+.prose-post ol {
+  padding-left: 1.4em;
+}
+.prose-post ul {
+  list-style: disc;
+}
+.prose-post ol {
+  list-style: decimal;
+}
+.prose-post li + li {
+  margin-top: 0.4em;
+}
+.prose-post blockquote {
+  border-left: 2px solid var(--brand);
+  padding-left: 1em;
+  color: var(--muted-foreground);
+}
+.prose-post code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-post pre {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 1em 1.2em;
+  font-size: 0.875rem;
+}
+.prose-post pre code {
+  background: none;
+  padding: 0;
+}
+.prose-post img {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.prose-post table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose-post th,
+.prose-post td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5em 0.6em;
+  text-align: left;
+}
+.prose-post hr {
+  border-color: var(--border);
 }

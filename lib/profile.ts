@@ -34,9 +34,9 @@ export const profile = {
 
 export const heroStats = [
   { value: "8+", label: "years across securities regulation and banking" },
-  { value: "6→3", label: "working days, issue-to-listing after the UPI/API reform" },
+  { value: "6→3", label: "working days, IPO issue-to-listing after the UPI/API reform", accent: true },
   { value: "6", label: "AI & SupTech applications built and deployed at SEBI" },
-  { value: "6", label: "languages, from Hindi to Malayalam to Spanish" },
+  { value: "100s", label: "of pages per prospectus, read end to end by LLM review" },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -172,9 +172,9 @@ export const timeline = {
     {
       lane: "Work",
       items: [
-        { label: "SBI", start: 2017.92, end: 2019.33, tone: "muted" },
-        { label: "SEBI", start: 2019.33, end: 2027, tone: "ink", open: true },
-        { label: "IOSCO secondment", start: 2026.75, end: 2027, tone: "accent", open: true, row: 1 },
+        { label: "SBI", start: 2017.92, end: 2019.33, tone: "muted", roleId: "sbi" },
+        { label: "SEBI", start: 2019.33, end: 2027, tone: "ink", open: true, roleId: "sebi" },
+        { label: "IOSCO secondment", start: 2026.75, end: 2027, tone: "accent", open: true, row: 1, roleId: "iosco" },
       ],
     },
     {
@@ -199,33 +199,6 @@ export const timeline = {
 /* ------------------------------------------------------------------ */
 /* Impact & approach                                                   */
 /* ------------------------------------------------------------------ */
-
-export const impact = [
-  {
-    metric: "6 → 3",
-    unit: "working days",
-    title: "Faster capital raising",
-    body: "Contributed to the UPI/API-enabled primary-market reform that halved India's IPO issue-to-listing timeline.",
-  },
-  {
-    metric: "100s",
-    unit: "of pages per filing",
-    title: "AI-assisted prospectus review",
-    body: "LLM due-diligence workflows read draft offer documents end to end, which shortened the time to issue observations.",
-  },
-  {
-    metric: "Full",
-    unit: "listed universe",
-    title: "ESG disclosure analytics",
-    body: "A Python pipeline and Tableau dashboard covering sustainability disclosures across India's listed universe.",
-  },
-  {
-    metric: "3",
-    unit: "production tools",
-    title: "Codeathon winner",
-    body: "Document processing, document intelligence and an adaptive text-to-SQL interface, built by a team I led.",
-  },
-]
 
 export const approach = [
   {
@@ -267,16 +240,17 @@ export type Project = {
   outcome: string
   stack: string[]
   image?: string
-  link?: { href: string; label: string }
-  /** Input → method → output, shown on cards that have no screenshot. */
-  flow?: [string, string, string]
+  /** Public links: live app, source code, write-up. Add yours here; the card and case study show them. */
+  links?: { href: string; label: string; kind: "live" | "code" | "writeup" }[]
+  /** System diagram drawn on every card: sources → engine (→ human review) → outputs. */
+  arch: { sources: string[]; engine: string[]; review?: string; outputs: string[] }
   featured?: boolean
 }
 
 export const projects: Project[] = [
   {
     id: "ipo-review",
-    flow: ["Draft offer documents, news", "LLM checks + human review", "Draft processing notes"],
+    arch: { sources: ["DRHP filings", "News & web", "Past findings"], engine: ["LLM extraction", "Irregularity checks"], review: "Analyst review", outputs: ["Processing notes", "Observations"] },
     title: "AI-assisted review of IPO offer documents",
     category: "AI & LLMs",
     context: "SEBI · Corporation Finance",
@@ -298,7 +272,7 @@ export const projects: Project[] = [
   },
   {
     id: "offsite-supervision",
-    flow: ["Disclosures from multiple exchanges", "API ingestion + LLM queries", "Compliance monitoring"],
+    arch: { sources: ["Exchange APIs", "Disclosures"], engine: ["Ingestion pipeline", "LLM queries"], outputs: ["Compliance flags", "Reused by other depts"] },
     title: "Offsite supervision of listed entities",
     category: "AI & LLMs",
     context: "SEBI · adopted across departments",
@@ -318,7 +292,7 @@ export const projects: Project[] = [
   },
   {
     id: "text-to-sql",
-    flow: ["Plain-English questions", "Adaptive text-to-SQL", "Answers from regulatory databases"],
+    arch: { sources: ["Plain-English question", "Regulatory DBs"], engine: ["LLM → SQL", "Learns from feedback"], outputs: ["Query results"] },
     title: "Adaptive text-to-SQL interface",
     category: "AI & LLMs",
     context: "SEBI Codeathon 2024 · winning entry",
@@ -336,7 +310,7 @@ export const projects: Project[] = [
   },
   {
     id: "video-fraud",
-    flow: ["Transcripts, stats, thumbnails", "LLM review against SEBI guidelines", "Flags for human review"],
+    arch: { sources: ["Transcripts", "Engagement stats", "Thumbnails"], engine: ["LLM vs. SEBI guidelines"], review: "Human review", outputs: ["Flagged videos"] },
     title: "Detecting fraudulent financial content in video",
     category: "AI & LLMs",
     context: "SEBI · investor protection",
@@ -354,6 +328,7 @@ export const projects: Project[] = [
   },
   {
     id: "brsr",
+    arch: { sources: ["BRSR filings"], engine: ["Python ETL", "Normalise & store"], outputs: ["Tableau dashboard"] },
     title: "BRSR ESG disclosure analytics",
     category: "Data & Dashboards",
     context: "SEBI · sustainability reporting",
@@ -369,14 +344,12 @@ export const projects: Project[] = [
     outcome: "A shared, interactive view of sustainability disclosures used across teams.",
     stack: ["Python", "pandas", "Tableau", "ESG data"],
     image: "/brsr.png",
-    link: {
-      href: "https://public.tableau.com/app/profile/themanojarora/viz/brsr/Overview",
-      label: "Open the Tableau dashboard",
-    },
+    links: [{ href: "https://public.tableau.com/app/profile/themanojarora/viz/brsr/Overview", label: "Open the Tableau dashboard", kind: "live" }],
     featured: true,
   },
   {
     id: "investment-funds",
+    arch: { sources: ["2024 fund statistics"], engine: ["pandas", "Plotly Dash"], outputs: ["Live dashboard"] },
     title: "Investment funds statistics dashboard",
     category: "Data & Dashboards",
     context: "Personal project · public data",
@@ -392,15 +365,12 @@ export const projects: Project[] = [
     outcome: "A live, explorable view of global investment-fund data.",
     stack: ["Python", "Plotly Dash", "pandas"],
     image: "/iosco.png",
-    link: {
-      href: "https://investment-funds-statistics-dashboard-1.onrender.com/",
-      label: "Open the live dashboard",
-    },
+    links: [{ href: "https://investment-funds-statistics-dashboard-1.onrender.com/", label: "Open the live dashboard", kind: "live" }],
     featured: true,
   },
   {
     id: "takeover-automation",
-    flow: ["Shareholding & trading data", "Python + JavaScript checks", "Auto-drafted processing notes"],
+    arch: { sources: ["Shareholding", "Trading data", "Disclosures"], engine: ["Python + JS checks"], outputs: ["Processing notes"] },
     title: "Substantial-acquisition application automation",
     category: "Automation",
     context: "SEBI · takeover regulations",
@@ -419,6 +389,7 @@ export const projects: Project[] = [
   },
   {
     id: "company-profile",
+    arch: { sources: ["BSE / NSE", "Market data sites"], engine: ["Scrapers & APIs"], outputs: ["Company profile", "Excel export"] },
     title: "Company profile data extractor",
     category: "Data Engineering",
     context: "Internal tool",
@@ -437,7 +408,7 @@ export const projects: Project[] = [
   },
   {
     id: "sql-workflows",
-    flow: ["Inspection & registration requirements", "Relational data models", "Digitised, trackable workflows"],
+    arch: { sources: ["Inspection needs", "Registration needs"], engine: ["Relational model", "Workflow logic"], outputs: ["Digitised workflows"] },
     title: "Inspection & ESG rating provider workflows",
     category: "Data Engineering",
     context: "SEBI · process digitisation",
